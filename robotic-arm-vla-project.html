@@ -239,7 +239,7 @@
             <div class="section-num">02: Hardware Setup & The Interface</div>
             <h2>Separation of Heavy Reasoning and Low-Latency Edge Execution</h2>
             <p>The physical system was engineered using a custom 3D-printed <strong>EEZYbotARM MK2</strong> (4-axis configuration) driven by high-torque MG996R servo motors. To achieve fluid, reliable movements, the workspace uses a dedicated overhead workspace camera calibrated to capture the absolute coordinate grid.</p>
-            <p>Rather than equipping the robotic arm with a heavy onboard GPU, the architecture implements a strict boundary: **Cloud-based semantic reasoning** (multimodal API calls) takes care of the heavy classification, while the **edge microcontroller (ESP8266)** focuses entirely on low-latency microsecond servo angle execution via high-speed UDP wireless links.</p>
+            <p>Rather than equipping the robotic arm with a heavy onboard GPU, the architecture implements a strict boundary: <strong>Cloud-based semantic reasoning</strong> (multimodal API calls) takes care of the heavy classification, while the <strong>edge microcontroller (ESP8266)</strong> focuses entirely on low-latency microsecond servo angle execution via high-speed UDP wireless links.</p>
 
             <div class="media-block">
                 <img src="images/RoboArm-VLA-Setup.jpeg" alt="The hardware setup showing the overhead camera and the EEZYbotARM ready for multimodal commands." onerror="this.parentElement.innerHTML='<div style=\'background:var(--card-bg);border:1px solid var(--border);border-radius:12px;padding:60px;text-align:center;color:var(--secondary)\'>📷 Place <code>RoboArm-VLA-Setup.jpeg</code> in this folder to display setup</div>'">
