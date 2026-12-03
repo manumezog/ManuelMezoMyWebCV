@@ -3,8 +3,8 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Chat Agent: LangChain RAG + FastAPI | Manuel Mezo</title>
-    <meta name="description" content="End-to-end RAG chat agent built with LangChain, ChromaDB, Gemini and FastAPI. Covers document loading, embeddings, vector search, conversational memory and production deployment.">
+    <title>Portfolio Chat Agent: LangChain RAG + F5-TTS Voice | Manuel Mezo</title>
+    <meta name="description" content="End-to-end RAG chat agent built with LangChain, ChromaDB, Gemini, FastAPI, and zero-shot F5-TTS voice cloning on Modal GPU. Covers document loading, embeddings, vector search, conversational memory, voice synthesis, and production deployment.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -195,15 +195,17 @@
 
     <!-- HERO -->
     <div class="hero">
-        <div class="hero-label">🤖 LangChain · RAG · FastAPI</div>
-        <h1>Portfolio Chat Agent: End-to-End RAG with LangChain</h1>
-        <p>Built a production-ready conversational AI agent from scratch, then went beyond the tutorial: redesigned the entire knowledge base after discovering that retrieval quality depends far more on input data design than on pipeline code.</p>
+        <div class="hero-label">🤖 LangChain · RAG · FastAPI · F5-TTS</div>
+        <h1>Portfolio Chat Agent: End-to-End RAG with Cloned Voice</h1>
+        <p>Built a production-ready conversational AI agent from scratch with a zero-shot cloned voice layer, then went beyond the tutorial: redesigned the entire knowledge base after discovering that retrieval quality depends far more on input data design than on pipeline code.</p>
         <div class="tech-pills">
             <span class="pill">LangChain</span>
             <span class="pill">ChromaDB</span>
             <span class="pill">Gemini 2.5 Flash</span>
             <span class="pill">BGE bge-small-en-v1.5</span>
             <span class="pill">FastAPI</span>
+            <span class="pill">F5-TTS</span>
+            <span class="pill">Modal GPU</span>
             <span class="pill">Docker</span>
             <span class="pill">HF Spaces</span>
             <span class="pill">Firebase</span>
@@ -220,6 +222,7 @@
             <div class="pipeline-step"><div class="step-icon">🔍</div><div class="step-label">Retrieve</div></div>
             <div class="pipeline-step"><div class="step-icon">🧠</div><div class="step-label">LLM</div></div>
             <div class="pipeline-step"><div class="step-icon">💬</div><div class="step-label">Answer</div></div>
+            <div class="pipeline-step"><div class="step-icon">🔊</div><div class="step-label">Voice (TTS)</div></div>
         </div>
     </div>
 
@@ -231,7 +234,7 @@
 
             <div class="callout" style="border-left-color: #6366f1;">
                 <strong>Try it live</strong>
-                <span>The chat agent is embedded in this portfolio. Click the 💬 button at the bottom-right corner to ask it anything about my background, experience, and projects.</span>
+                <span>The chat agent is embedded in this portfolio. Click the 💬 button at the bottom-right corner to ask it anything about my background, experience, and projects — it will even read its answers aloud in my cloned voice (click 🔊 to mute).</span>
             </div>
 
             <p>The goal was to learn <strong>LangChain hands-on</strong> by building something real and immediately useful: a chat agent for this portfolio that can answer questions about my education, professional experience, and projects, grounded entirely in my own documents (CV, thesis presentations, project write-ups).</p>
@@ -588,7 +591,7 @@ conversational_rag = RunnableWithMessageHistory(
             <div class="section-num">08: FastAPI Backend</div>
             <h2>Exposing the chain as a production-ready REST API</h2>
 
-            <p>The RAG chain is wrapped in a <strong>FastAPI</strong> application, exposing a single <code>POST /chat</code> endpoint. FastAPI was chosen for its automatic request validation via Pydantic models, async support, and auto-generated interactive docs at <code>/docs</code>.</p>
+            <p>The RAG chain is wrapped in a <strong>FastAPI</strong> application, exposing <code>POST /chat</code> for conversational RAG and <code>POST /tts</code> for voice synthesis. FastAPI was chosen for its automatic request validation via Pydantic models, async support, and auto-generated interactive docs at <code>/docs</code>.</p>
 
             <div class="concept-grid">
                 <div class="concept-card">
@@ -626,13 +629,68 @@ async def chat(request: ChatRequest, http_request: Request):
         </div>
     </div>
 
-    <!-- SECTION 9: DEPLOYMENT -->
+    <!-- SECTION 9: VOICE LAYER -->
     <div class="section">
         <div class="container">
-            <div class="section-num">09: Deployment</div>
-            <h2>Docker on HF Spaces + Firebase hosting</h2>
+            <div class="section-num">09: Cloned Voice Layer (F5-TTS)</div>
+            <h2>Speaking every answer in my own cloned voice</h2>
 
-            <p>The API is containerised with Docker and deployed as a <strong>Hugging Face Space</strong> (free tier, always-on). The frontend portfolio is hosted on <strong>Firebase Hosting</strong>.</p>
+            <p>Rather than leaving the assistant as text-only, the widget pairs each RAG response with a <strong>zero-shot voice cloning</strong> layer powered by <strong>F5-TTS</strong> running on a <strong>Modal serverless T4 GPU</strong>.</p>
+            <p>The browser never talks to Modal directly. Instead, the FastAPI backend acts as a secure <code>POST /tts</code> proxy so the Modal API key and the reference voice recording never leave the server.</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>Reference voice at startup</h4>
+                    <p>A short reference clip of my voice is stored as a base64 secret (<code>F5_REF_AUDIO_B64</code>) and decoded into memory once during FastAPI lifespan startup, with a local file fallback.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>Markdown stripping</h4>
+                    <p>Before synthesis, <code>_strip_markdown()</code> removes bold/italic markers, code backticks, list prefixes, and link URLs so F5-TTS reads clean prose instead of punctuation.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>GPU abuse &amp; rate limits</h4>
+                    <p><code>TtsRequest</code> caps input at 1,000 characters, and an in-memory sliding window limits each IP to 10 TTS requests per minute (HTTP 429) to protect GPU compute.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>Non-blocking widget playback</h4>
+                    <p>After rendering the text answer, <code>chat-widget.js</code> fires <code>POST /tts</code> in the background, plays the returned <code>audio/wav</code> via <code>new Audio(url)</code>, and exposes a 🔊/🔇 mute toggle.</p>
+                </div>
+            </div>
+
+            <pre><code>@app.post("/tts")
+async def tts(request: TtsRequest, http_request: Request):
+    # Per-IP rate limit (10/min) → strip markdown → proxy to Modal F5-TTS GPU
+    if is_tts_rate_limited(http_request.client.host):
+        raise HTTPException(429, "Too many TTS requests. Please slow down.")
+
+    clean_text = _strip_markdown(request.text)
+    async with httpx.AsyncClient(timeout=120) as client:
+        resp = await client.post(
+            f5_url,
+            json={
+                "api_key": f5_key,
+                "ref_audio": app_state["tts_ref_audio_b64"],
+                "ref_text": f5_ref_text,
+                "gen_text": clean_text,
+            },
+        )
+    resp.raise_for_status()
+    return Response(content=resp.content, media_type="audio/wav")</code></pre>
+
+            <div class="callout">
+                <strong>Cold-start trade-off</strong>
+                <span>Because Modal scales the T4 GPU down to zero when idle, the very first TTS request after inactivity takes ~30–60s to cold-start (handled by a 120s async timeout); subsequent requests within the 10-minute keep-alive window return WAV audio quickly.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 10: DEPLOYMENT -->
+    <div class="section">
+        <div class="container">
+            <div class="section-num">10: Deployment</div>
+            <h2>Docker on HF Spaces + Modal GPU + Firebase hosting</h2>
+
+            <p>The API is containerised with Docker and deployed as a <strong>Hugging Face Space</strong> (free tier, always-on), the F5-TTS voice cloning worker runs on <strong>Modal</strong> serverless GPU, and the frontend portfolio is hosted on <strong>Firebase Hosting</strong>.</p>
             <p>A key design decision: the <code>chroma_db</code> binary files are not stored in git. Instead, the knowledge base is exported as <code>knowledge_base.json</code> (plain text, version-control friendly), and the Dockerfile runs <code>build_db.py</code> at image build time to reconstruct ChromaDB from it. Updating the knowledge base is as simple as adding documents, re-running the export script, and pushing.</p>
 
             <pre><code># Dockerfile, builds ChromaDB at image build time
