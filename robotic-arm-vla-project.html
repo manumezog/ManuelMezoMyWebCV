@@ -261,8 +261,8 @@
         <div class="container">
             <div class="section-num">03: Demonstration of VLA in Action</div>
             <h2>Zero-Shot Semantic Inference & Dynamic Trajectory Control</h2>
-            <p>The core breakthrough of the VLA approach is its ability to perform high-level zero-shot reasoning. In the demonstration below, the robotic arm is commanded to: <strong>"Pick up the item that is usually found in a casino."</strong></p>
-            <p>Unlike pre-programmed computer vision databases, the system does not look for a label named "casino". Instead, Gemini performs contextual inference, correctly deduces that the **dice** is the target item, isolates its visual boundaries, and feeds coordinates to the edge translation scripts to coordinate a flawless pick-and-place actuation sequence.</p>
+            <p>The core advantage of the VLA approach is its ability to perform open-vocabulary, zero-shot visual grounding from natural language. In the demonstration below, the robotic arm is commanded by voice to: <strong>"Pick up the blue pen."</strong></p>
+            <p>Unlike pre-programmed computer vision pipelines that require training on fixed object classes, the system does not rely on a hardcoded "pen" detector. Instead, Gemini interprets the spoken instruction in context, identifies the <strong>blue pen</strong> within the live workspace frame, isolates its visual boundaries, and feeds those coordinates to the edge translation scripts to execute a coordinated pick-and-place trajectory.</p>
 
             <div class="media-block">
                 <div style="max-width:360px; margin:0 auto;">
@@ -270,7 +270,7 @@
                         <iframe src="https://www.youtube-nocookie.com/embed/AdYfxQT8Uag" style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" title="RoboArm VLA Demo"></iframe>
                     </div>
                 </div>
-                <p class="media-caption">Live demonstration of the VLA integration. The system successfully interprets a complex voice command, uses Gemini to locate the target object, and executes the physical retrieval via the local kinematics engine.</p>
+                <p class="media-caption">Live demonstration of the VLA integration. The system interprets the voice command ("Pick up the blue pen"), uses Gemini to locate the target object, and executes the physical retrieval via the local kinematics engine.</p>
             </div>
         </div>
     </div>
