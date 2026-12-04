@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ember &amp; Roast: Omnichannel AI Customer Service Platform | Manuel Mezo</title>
+    <meta name="description" content="Voice-first, omnichannel AI customer service platform integrating Retell.ai voice calls, Voiceflow webchat, and Resend email around a unified CS brain, real-time Firestore order lookups, and human escalation dashboard.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #111827;
+            --secondary: #4b5563;
+            --bg: #ffffff;
+            --card-bg: #f9fafb;
+            --border: #e5e7eb;
+            --accent: #0284c7;
+            --accent-grad: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            --code-bg: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; color: var(--primary); background: var(--bg); line-height: 1.7; }
+        a { color: var(--accent); text-decoration: none; font-weight: 600; transition: color 0.2s ease; }
+        a:hover { color: #0369a1; text-decoration: underline; }
+
+        .nav-bar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px; height: 56px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-bar a { text-decoration: none; font-weight: 600; color: var(--secondary); font-size: 0.9rem; transition: color 0.2s; }
+        .nav-bar a:hover { color: var(--accent); }
+        .nav-logo { font-weight: 800; font-size: 1rem; color: var(--primary) !important; }
+
+        .hero {
+            background: var(--bg);
+            padding: 120px 40px 80px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero-label {
+            display: inline-block;
+            background: linear-gradient(90deg, #111827 0%, #374151 100%);
+            color: #fff;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
+            text-transform: uppercase; padding: 6px 16px; border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; max-width: 920px; margin-left: auto; margin-right: auto; color: var(--primary); letter-spacing: -1px; }
+        .hero p { font-size: 1.3rem; color: var(--secondary); max-width: 720px; margin: 0 auto 30px; }
+        .tech-pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .hero-actions { margin-top: 28px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        .hero-cta {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--accent-grad); color: #fff !important;
+            text-decoration: none !important; font-weight: 700; font-size: 0.95rem;
+            padding: 12px 26px; border-radius: 50px;
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35); }
+        .pill {
+            background: linear-gradient(90deg, #111827 0%, #374151 100%);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff; font-size: 0.8rem; font-weight: 600;
+            padding: 6px 16px; border-radius: 20px;
+        }
+
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+        .section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+        .section:last-of-type { border-bottom: none; }
+
+        .section-num {
+            display: inline-block;
+            background: var(--accent-grad); -webkit-background-clip: text;
+            background-clip: text; -webkit-text-fill-color: transparent;
+            font-size: 0.8rem; font-weight: 800; letter-spacing: 2px;
+            text-transform: uppercase; margin-bottom: 8px;
+        }
+        .section h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 20px; line-height: 1.3; }
+        .section p { color: var(--secondary); margin-bottom: 16px; font-size: 1rem; }
+        .section p:last-child { margin-bottom: 0; }
+
+        .callout {
+            background: var(--card-bg); border-left: 4px solid var(--accent);
+            border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 24px 0;
+        }
+        .callout strong { display: block; margin-bottom: 6px; color: var(--primary); font-size: 0.95rem; }
+        .callout span { color: var(--secondary); font-size: 0.95rem; }
+
+        .media-block { margin: 32px 0; }
+        .media-block img {
+            width: 100%; border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: block;
+        }
+        .media-caption { margin-top: 10px; font-size: 0.85rem; color: var(--secondary); font-style: italic; text-align: center; }
+
+        .pipeline { display: flex; gap: 0; margin: 28px 0; flex-wrap: wrap; }
+        .pipeline-step {
+            flex: 1; min-width: 100px;
+            background: linear-gradient(135deg, #111827 0%, #374151 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 16px 12px; text-align: center; position: relative;
+        }
+        .pipeline-step:first-child { border-radius: 10px 0 0 10px; }
+        .pipeline-step:last-child { border-radius: 0 10px 10px 0; }
+        .pipeline-step:not(:last-child)::after {
+            content: '→'; position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+            color: var(--accent); font-size: 1.1rem; font-weight: 700; z-index: 2;
+        }
+        .pipeline-step .step-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .pipeline-step .step-label { font-size: 0.72rem; font-weight: 700; color: #e5e7eb; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+        .metric-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px; text-align: center;
+        }
+        .metric-val { font-size: 2rem; font-weight: 800; background: var(--accent-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .metric-label { font-size: 0.8rem; color: var(--secondary); font-weight: 600; margin-top: 4px; }
+        @media (max-width: 500px) { .metrics-grid { grid-template-columns: 1fr 1fr; } }
+
+        pre {
+            background: var(--code-bg); color: #e2e8f0;
+            border-radius: 10px; padding: 20px 24px;
+            font-size: 0.85rem; overflow-x: auto;
+            margin: 20px 0; line-height: 1.6;
+        }
+        code { font-family: 'Courier New', monospace; }
+        p code, li code {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 4px; padding: 2px 6px;
+            font-family: 'Courier New', monospace; font-size: 0.85em; color: var(--primary);
+        }
+
+        .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
+        @media (max-width: 640px) { .concept-grid { grid-template-columns: 1fr; } }
+        .concept-card {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px;
+        }
+        .concept-card h4 { font-size: 0.95rem; font-weight: 800; margin-bottom: 8px; color: var(--primary); }
+        .concept-card p { font-size: 0.9rem; color: var(--secondary); margin: 0; }
+
+        .try-channels-box {
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: 14px; padding: 24px; margin: 28px 0;
+        }
+        .try-channels-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+        .try-channels-header strong { font-size: 1.05rem; color: var(--primary); }
+        .try-channels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        @media (max-width: 768px) { .try-channels-grid { grid-template-columns: 1fr; } }
+        .try-channel-card {
+            background: #ffffff; border: 1px solid var(--border);
+            border-radius: 10px; padding: 16px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .try-channel-card h4 { font-size: 0.95rem; font-weight: 800; color: var(--primary); margin: 0; }
+        .try-channel-card p { font-size: 0.86rem; color: var(--secondary); margin: 0; line-height: 1.5; flex-grow: 1; }
+        .try-channel-meta { font-size: 0.8rem; color: var(--secondary); background: var(--card-bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+        .try-channel-link { font-size: 0.85rem; font-weight: 700; color: var(--accent); margin-top: 2px; }
+
+        .channel-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.92rem; }
+        .channel-table th {
+            background: #111827; color: #fff;
+            padding: 12px 16px; text-align: left; font-weight: 700;
+            font-size: 0.8rem; letter-spacing: 0.5px; text-transform: uppercase;
+        }
+        .channel-table th:first-child { border-radius: 8px 0 0 0; }
+        .channel-table th:last-child { border-radius: 0 8px 0 0; }
+        .channel-table td { padding: 12px 16px; border-top: 1px solid var(--border); vertical-align: top; color: var(--secondary); }
+        .channel-table tr:nth-child(even) td { background: var(--card-bg); }
+
+        ul { color: var(--secondary); padding-left: 20px; margin: 16px 0; }
+        ul li { margin-bottom: 8px; font-size: 1rem; }
+
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(90deg, #111827 0%, #374151 100%); color: #fff;
+            text-decoration: none; font-weight: 700; font-size: 0.9rem;
+            padding: 14px 35px; border-radius: 50px;
+            transition: all 0.3s ease; margin: 50px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .back-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); color: #fff; text-decoration: none; }
+
+        footer { text-align: center; padding: 40px; color: var(--secondary); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+        @media (max-width: 768px) {
+            .nav-bar { padding: 0 18px; height: 52px; }
+            .hero { padding: 70px 18px 50px; }
+            .hero h1 { font-size: 2rem; letter-spacing: -0.5px; line-height: 1.2; }
+            .hero p { font-size: 1rem; }
+            .container { padding: 0 18px; }
+            .section { padding: 50px 0; }
+            .section h2 { font-size: 1.4rem; }
+            .pipeline { flex-direction: column; gap: 2px; }
+            .pipeline-step { min-width: unset; border-radius: 10px !important; }
+            .pipeline-step:not(:last-child)::after { display: none; }
+            .metrics-grid { grid-template-columns: 1fr 1fr; }
+            .channel-table { font-size: 0.8rem; }
+            .channel-table th, .channel-table td { padding: 8px 10px; }
+            pre { font-size: 0.78rem; padding: 14px 16px; }
+            .back-btn { margin: 30px 0; padding: 12px 24px; font-size: 0.85rem; }
+            footer { padding: 24px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-logo">← Manuel Mezo</a>
+        <a href="index.html#projects">GenAI Projects</a>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-label">📞 Voice AI · Omnichannel CS · Full-Stack</div>
+        <h1>Ember &amp; Roast: Omnichannel AI Customer Service Platform</h1>
+        <p>Voice-first customer service platform for a specialty coffee roastery. Handles live order lookups, returns, and empathetic human escalations across Retell.ai voice calls, Voiceflow webchat, and Resend email through one shared CS brain.</p>
+        <div class="tech-pills">
+            <span class="pill">Next.js 15</span>
+            <span class="pill">React 19 &amp; TypeScript</span>
+            <span class="pill">Retell.ai Voice SDK</span>
+            <span class="pill">Voiceflow</span>
+            <span class="pill">Resend Email</span>
+            <span class="pill">Firebase Firestore</span>
+            <span class="pill">Vercel</span>
+        </div>
+        <div class="hero-actions">
+            <a href="https://coffee-cs.vercel.app" target="_blank" class="hero-cta">Try Live Web App (coffee-cs.vercel.app) ↗</a>
+        </div>
+    </div>
+
+    <!-- PIPELINE -->
+    <div class="container">
+        <div class="pipeline" style="margin-top: 50px;">
+            <div class="pipeline-step"><div class="step-icon">🎙️</div><div class="step-label">Voice / Chat / Email</div></div>
+            <div class="pipeline-step"><div class="step-icon">🔐</div><div class="step-label">Verify Webhook</div></div>
+            <div class="pipeline-step"><div class="step-icon">🧠</div><div class="step-label">CS Brain</div></div>
+            <div class="pipeline-step"><div class="step-icon">📦</div><div class="step-label">Firestore Lookup</div></div>
+            <div class="pipeline-step"><div class="step-icon">📈</div><div class="step-label">Sentiment &amp; Rules</div></div>
+            <div class="pipeline-step"><div class="step-icon">🤝</div><div class="step-label">Human Handoff</div></div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: OVERVIEW -->
+    <div class="section">
+        <div class="container">
+            <div class="section-num">01: Overview</div>
+            <h2>One unified CS brain across voice, webchat, and email</h2>
+
+            <div class="try-channels-box">
+                <div class="try-channels-header">
+                    <strong>Test All 3 Customer Service Channels Live</strong>
+                    <span style="font-size: 0.85rem; color: var(--secondary);">Pre-seeded orders: <code>ER-10042</code> (Shipped), <code>ER-10031</code> (Return Requested), <code>ER-10045</code> (Roasting)</span>
+                </div>
+                <div class="try-channels-grid">
+                    <div class="try-channel-card">
+                        <h4>📞 1. Voice Call (Retell.ai)</h4>
+                        <p>Click <strong>Call Us</strong> on the storefront to start a live WebRTC voice call in your browser. The agent queries Firestore mid-call via function calling.</p>
+                        <div class="try-channel-meta">Try asking: <em>"What's the status of order ER-10042?"</em> or <em>"I want to speak to a human."</em></div>
+                        <a class="try-channel-link" href="https://coffee-cs.vercel.app" target="_blank">Launch Voice Call at coffee-cs.vercel.app →</a>
+                    </div>
+                    <div class="try-channel-card">
+                        <h4>✉️ 2. Email (Resend)</h4>
+                        <p>Send a real email to <code>support@mezapps.com</code>. Resend's inbound webhook runs <code>cs-context.ts</code>, checks Firestore, and replies in the same thread within seconds.</p>
+                        <div class="try-channel-meta">Try Subject: <em>"Order ER-10042 status"</em> (return/complaint emails auto-escalate).</div>
+                        <a class="try-channel-link" href="mailto:support@mezapps.com?subject=Order%20ER-10042%20status&body=Hi%2C%20can%20you%20check%20the%20status%20of%20my%20order%20ER-10042%3F">Send Test Email to support@mezapps.com →</a>
+                    </div>
+                    <div class="try-channel-card">
+                        <h4>💬 3. Webchat (Voiceflow)</h4>
+                        <p>Open the storefront and click the chat bubble in the bottom-right corner to test the embedded Voiceflow assistant backed by the same CS logic.</p>
+                        <div class="try-channel-meta">Try asking about roasts, shipping times, or order <code>ER-10045</code>, then check <a href="https://coffee-cs.vercel.app/admin" target="_blank">/admin</a> for escalations.</div>
+                        <a class="try-channel-link" href="https://coffee-cs.vercel.app" target="_blank">Open Webchat at coffee-cs.vercel.app →</a>
+                    </div>
+                </div>
+            </div>
+
+            <p>Most AI customer service demos treat each channel as an isolated widget. In <strong>Ember &amp; Roast</strong>, a full-stack specialty coffee e-commerce store built on Next.js 15 and Firestore, every customer touchpoint—browser voice calls, embedded webchat, and inbound support email—routes into a single TypeScript decision engine (<code>cs-context.ts</code>).</p>
+
+            <p>That shared brain guarantees consistent policies, real-time order lookups, sentiment tracking, and structured human handoffs no matter how a customer reaches out.</p>
+
+            <div class="media-block">
+                <img src="images/project-coffee-cs.png" alt="Ember &amp; Roast Omnichannel AI Customer Service Platform">
+                <div class="media-caption">Ember &amp; Roast storefront with integrated Retell.ai voice calling, Voiceflow webchat, and live Firestore order tracking.</div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-val">3</div>
+                    <div class="metric-label">Unified CS Channels (Voice, Chat, Email)</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val">5s</div>
+                    <div class="metric-label">Admin Escalation Polling Interval</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val">30d</div>
+                    <div class="metric-label">Automated Return Eligibility Window</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: VOICE-FIRST ARCHITECTURE -->
+    <div class="section">
+        <div class="container">
+            <div class="section-num">02: Voice-First Channel</div>
+            <h2>Real-time WebRTC voice calls with mid-conversation function calling</h2>
+
+            <p>Voice is the centerpiece of the platform. Rather than using a generic phone tree, customers click the call button directly in the storefront to start a low-latency WebRTC session powered by <strong>Retell.ai</strong>.</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>Browser WebRTC &amp; Mobile Audio Unlock</h4>
+                    <p><code>CallButton.tsx</code> wraps <code>retell-client-js-sdk</code> (<code>RetellWebClient</code>). It fetches a short-lived call token from <code>/api/retell/token</code> and unlocks <code>AudioContext</code> synchronously inside the click gesture so mobile browsers never block agent audio.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>Live Order Lookup Tool</h4>
+                    <p>During the call, the Retell agent invokes <code>/api/orders/lookup</code> via function calling (authenticated with <code>lookup_order_key</code>). It queries Firestore by order ID (e.g. <code>ER-10042</code>) and returns status, carrier tracking, items, and 30-day return eligibility.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>Custom LLM Webhook &amp; Security</h4>
+                    <p><code>/api/retell</code> implements Retell's webhook protocol (<code>ping_pong</code>, <code>response_required</code>), verifies <code>x-retell-signature</code> with HMAC-SHA256, and delegates turn generation to <code>csContext({ channel: 'voice', ... })</code>.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>Graceful Transfer Without Hangup</h4>
+                    <p>When a customer asks for a human or triggers frustration rules, the agent calls <code>report_escalation</code> (<code>/api/cs/escalation</code>) to log the transcript in Firestore and returns <code>end_call: false</code> so Retell can complete the handoff.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: UNIFIED CS BRAIN -->
+    <div class="section">
+        <div class="container">
+            <div class="section-num">03: The Unified CS Brain</div>
+            <h2>How <code>cs-context.ts</code> adapts responses &amp; enforces escalation rules</h2>
+
+            <p>Every channel feeds into <code>csContext()</code> in <code>shop/src/lib/cs-context.ts</code>. The function extracts order IDs (<code>/ER-\d{4,6}/i</code>), classifies intent (<code>order_lookup</code>, <code>return_request</code>, <code>product_question</code>, <code>shipping_question</code>, <code>general</code>), computes a keyword-based sentiment score from <code>-1</code> to <code>1</code>, and tailors response formatting to the channel—concise spoken sentences for voice, richer markdown for chat and email.</p>
+
+<pre><code>// Deterministic escalation triggers in shop/src/lib/cs-context.ts
+const ESCALATION_RULES = [
+  { check: (sentiment) =&gt; sentiment &lt; 0.3,        reason: 'Customer frustration detected' },
+  { check: (_s, refund) =&gt; (refund ?? 0) &gt; 50,    reason: 'High-value refund requires approval' },
+  { check: (_s, _r, turns) =&gt; (turns ?? 0) &gt; 6,   reason: 'Recurring issue — multiple turns without resolution' },
+]
+
+// Plus explicit phrase detection:
+// "speak to a human", "real person", "manager", "chargeback", "legal action", ...</code></pre>
+
+            <p>Whenever any rule fires—or an explicit handoff phrase is detected—<code>cs-context.ts</code> automatically persists the full conversation transcript, sentiment score, order ID, and a recommended next action to Firestore's escalations collection.</p>
+        </div>
+    </div>
+
+    <!-- SECTION 4: OMNICHANNEL & SECURITY -->
+    <div class="section">
+        <div class="container">
+            <div class="section-num">04: Omnichannel &amp; Security</div>
+            <h2>Three channels, hardened webhooks, and one admin dashboard</h2>
+
+            <table class="channel-table">
+                <thead>
+                    <tr>
+                        <th>Channel</th>
+                        <th>Integration</th>
+                        <th>API Route &amp; Verification</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Voice</strong></td>
+                        <td>Retell.ai Web SDK + Function Calling</td>
+                        <td><code>/api/retell</code> (HMAC-SHA256 <code>x-retell-signature</code>) &amp; <code>/api/orders/lookup</code> (<code>lookup_order_key</code>)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Webchat</strong></td>
+                        <td>Embedded Voiceflow Widget (<code>VoiceflowWidget.tsx</code>)</td>
+                        <td><code>/api/cs/webhook</code> (origin allowlist + Bearer / <code>x-vf-signature</code> shared secret)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email</strong></td>
+                        <td>Resend Inbound Receiving &amp; Reply</td>
+                        <td><code>/api/cs/email</code> (Svix HMAC-SHA256 + <code>timingSafeEqual</code> + 5-min replay protection)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>On the operations side, <code>/admin</code> polls <code>/api/cs/escalation</code> every 5 seconds to surface open tickets with channel icons, color-coded sentiment indicators, order context, and expandable transcripts so human agents can <strong>claim</strong> or <strong>resolve</strong> escalations in one click.</p>
+        </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="container" style="text-align: center;">
+        <a href="index.html#projects" class="back-btn">← Back to Portfolio</a>
+    </div>
+
+    <footer>
+        <p>© 2026 Manuel Mezo · <a href="index.html">manuelmezo.com</a></p>
+    </footer>
+
+</body>
+</html>
