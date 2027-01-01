@@ -96,7 +96,7 @@
             margin-bottom: 40px; padding: 30px;
             border-radius: 16px; background: transparent;
             border: 1px solid transparent; transition: all 0.2s;
-            position: relative; padding-left: 140px; 
+            position: relative; padding-left: 168px; 
         }
         .timeline-item:hover {
             background: var(--card-bg); border: 1px solid var(--card-border);
@@ -105,7 +105,7 @@
         .timeline-item:before {
             content: attr(data-year); position: absolute; left: 0; top: 35px;
             font-weight: 700; color: var(--button-gradient-color); font-size: 0.9rem;
-            width: 110px; text-align: right;
+            width: 148px; text-align: right; white-space: nowrap;
         }
 
         .exp-header {
@@ -506,7 +506,7 @@
     <section id="home" class="hero">
         <div class="container">
             <h1>Applied <span class="gradient-text">AI Engineer</span> &amp; Technical Product Leader.</h1>
-            <p>8+ years solving multi-million-dollar operational challenges at Amazon and McKinsey. Now independently shipping production AI systems: end-to-end RAG pipelines, autonomous LLM agents, computer vision, and multi-agent workflows. Bridging cutting-edge AI capabilities and real business outcomes. Targeting <b>AI Engineer</b> and <b>Robotics Engineer</b> roles at ambitious startups, and open to <b>Technical PM</b> positions where deep engineering context matters.</p>
+            <p>8+ years solving multi-million-dollar operational challenges at Amazon and McKinsey. Now Deployment Strategist at Maisa, building AI agents hands-on with enterprise clients and owning the work from sale to production. Bridging cutting-edge AI capabilities and real business outcomes. Targeting <b>AI Engineer</b> and <b>Robotics Engineer</b> roles at ambitious startups, and open to <b>Technical PM</b> positions where deep engineering context matters.</p>
             <div class="cta-group" style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
                 <a href="#projects" class="cta-button">AI &amp; Agentic Projects</a>
                 <a href="#vision" class="cta-button">Computer Vision</a>
@@ -520,7 +520,7 @@
             <h2 class="section-heading">About Manuel Mezo</h2>
             <img class="profile-photo" src="images/Manuel_Mezo_Original.webp" alt="Manuel Mezo" />
             <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto; text-align: center; color: var(--secondary-text); line-height: 1.8;">
-                <b>Aerospace and Mechanical Engineer</b> (UC3M · TU Delft) turned applied AI builder, with an 8+ year track record of solving multi-million-dollar operational challenges at Amazon and McKinsey. Now independently shipping production AI systems: end-to-end RAG pipelines, autonomous LLM agents, computer vision, and multi-agent simulations. I combine deep operational instinct for what AI needs to do for real users with hands-on engineering capability across the full stack: Python, FastAPI, cloud infrastructure, ML fine-tuning, and real-time deployment. Seeking an <b>AI Engineer</b> or <b>Robotics Engineer</b> role at a startup, or a <b>Technical PM</b> position where engineering depth is an asset. Fluent in Spanish (native), English (bilingual), and French (B2).
+                <b>Aerospace and Mechanical Engineer</b> (UC3M · TU Delft) turned applied AI builder, with an 8+ year track record of solving multi-million-dollar operational challenges at Amazon and McKinsey. Now Deployment Strategist at Maisa, building AI agents hands-on with enterprise clients and owning the work from sale to production, including AI-agent adoption for a leading global bank's Mexico business unit. I combine deep operational instinct for what AI needs to do for real users with hands-on engineering capability across the full stack: Python, FastAPI, cloud infrastructure, ML fine-tuning, and real-time deployment. Seeking an <b>AI Engineer</b> or <b>Robotics Engineer</b> role at a startup, or a <b>Technical PM</b> position where engineering depth is an asset. Fluent in Spanish (native), English (bilingual), and French (B2).
             </p>
         </div>
     </section>
@@ -530,10 +530,44 @@
             <h2 class="section-heading">Professional Experience 🧑🏻‍💻</h2>
             <p style="text-align: center; margin-top: -30px; margin-bottom: 30px;"><a href="CV Manuel Mezo for download.pdf" download style="color: var(--secondary-text); text-decoration: none; font-size: 0.9rem;">📄 Download CV in PDF</a></p>
 
-            <div class="timeline-item" data-year="Feb 2026 – Present">
+            <div class="timeline-item" data-year="Nov 2026 – Present">
+                <div class="exp-mobile-header">
+                    <img src="images/logo-maisa.png" alt="Maisa Logo" class="company-logo" onerror="this.style.display='none'">
+                    <span class="exp-date">Nov 2026 – Present</span>
+                </div>
+                <div class="exp-header">
+                    <div class="exp-title-group">
+                        <h3>Deployment Strategist<br><span style="font-size:0.9em; color:#4b5563; font-weight:400;">Maisa (Madrid, Spain)</span></h3>
+                    </div>
+                    <img src="images/logo-maisa.png" alt="Maisa Logo" class="company-logo" onerror="this.style.display='none'">
+                </div>
+                <ul>
+                    <li>Account lead for a leading global bank's Mexico business unit, owning the work from sale to production and building hands-on: from first training (Oct 2026) to the first AI agents in the unit's history — 11 digital workers across 4 use cases, going into production for the unit.</li>
+                    <li>Built the agents: SME credit (300 validation rules per application across up to 40 PDFs); trade finance (contract drafting and signed-vs-draft tamper checks); agricultural FIRA credit (fund-use verification); speech analytics on call-center sales quality.</li>
+                    <li>Evaluated model configurations on cost, accuracy and latency (test data, 84 PDFs per run) for the trade-finance data-extraction worker: cut cost per run ~95% ($15.53 to $0.76) while holding 99.4% accuracy (from 99.7%).</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item" data-year="Aug 2026 – Nov 2026">
+                <div class="exp-mobile-header">
+                    <img src="images/logo-maisa.png" alt="Maisa Logo" class="company-logo" onerror="this.style.display='none'">
+                    <span class="exp-date">Aug 2026 – Nov 2026</span>
+                </div>
+                <div class="exp-header">
+                    <div class="exp-title-group">
+                        <h3>AI Automation Consultant<br><span style="font-size:0.9em; color:#4b5563; font-weight:400;">Maisa (Madrid, Spain)</span></h3>
+                    </div>
+                    <img src="images/logo-maisa.png" alt="Maisa Logo" class="company-logo" onerror="this.style.display='none'">
+                </div>
+                <ul>
+                    <li>Automated end-to-end cash reconciliation for an international parking operator across barrier-control, cash-register and accounting systems: an inbox-triggered worker emails results to staff and loads them into the intranet database.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item" data-year="Feb 2026 – Aug 2026">
                 <div class="exp-mobile-header">
                     <img src="images/logo-amazon-new.png" alt="Amazon Logo" class="company-logo" onerror="this.style.display='none'">
-                    <span class="exp-date">Feb 2026 – Present</span>
+                    <span class="exp-date">Feb 2026 – Aug 2026</span>
                 </div>
                 <div class="exp-header">
                     <div class="exp-title-group">
@@ -542,9 +576,9 @@
                     <img src="images/logo-amazon-new.png" alt="Amazon Logo" class="company-logo" onerror="this.style.display='none'">
                 </div>
                 <ul>
-                    <li>Leading a team of 6 BIEs and Program Managers to deliver a strategic forecasting roadmap targeting &gt;$10M/year in cost savings via ML bias correction, simulation modules, and automated health checks.</li>
-                    <li>Co-own the technical roadmap with the Forecasting Tech team, driving a 150 bps WAPE reduction across all EU network segments.</li>
-                    <li>Own end-to-end production of weekly demand forecasts that optimize transportation and labor capacity planning across all EU logistics.</li>
+                    <li>Led a team of 6 BIEs and Program Managers to deliver a strategic forecasting roadmap targeting &gt;$10M/year in cost savings via ML bias correction, simulation modules, and automated health checks.</li>
+                    <li>Co-owned the technical roadmap with the Forecasting Tech team, driving a 150 bps WAPE reduction across all EU network segments.</li>
+                    <li>Owned end-to-end production of weekly demand forecasts that optimize transportation and labor capacity planning across all EU logistics.</li>
                 </ul>
             </div>
 
